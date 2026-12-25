@@ -46,5 +46,11 @@
     "last_status": "success",
     "first_failure_time": "",
     "issue_number": null
+  },
+  "Osmose-AC3": {
+    "consecutive_failures": 0,
+    "last_status": "success",
+    "first_failure_time": "",
+    "issue_number": null
   }
 }
