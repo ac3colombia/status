@@ -103,7 +103,7 @@ do
         echo "    datos de Overpass: $base ($edad h)"
         if [ "$edad" -gt 36 ]; then result="failed"; fi
       else
-        echo "    datos de Overpass: sin fecha"
+        echo "    datos de Overpass: sin fecha. Respuesta: $(head -c 200 "$salida" | tr '\n' ' ')"
         result="failed"
       fi
     fi
