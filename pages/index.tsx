@@ -6,8 +6,8 @@ const Home: NextPage = () => {
   return (
     <div className='h-full w-full '>
       <div className="mt-20 absolute inset-0 bg-[url(/grid.svg)] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"></div>
-      <div className="w-full h-40 absolute bg-light-purple dark:purple dark:bg-black">
-        <div className="sm:ml-0 ml-5 mr-0 mt-3 md:pl-80 md:pr-80 sm:w-full h-full bg-purple-500 dark:bg-black flex items-center gap-4">
+      <div className="w-full h-40 absolute bg-ac3-azul border-b-4 border-ac3-coral dark:bg-black">
+        <div className="sm:ml-0 ml-5 mr-0 mt-3 md:pl-80 md:pr-80 sm:w-full h-full dark:bg-black flex items-center gap-4">
           <a href="https://www.ac3.org.co/" className="flex-shrink-0">
             <img 
               src="/AC3_logo.svg" 
