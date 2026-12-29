@@ -42,7 +42,7 @@ function useSystemStatus() {
                 if (services.every((item) => item.status === "success")) {
                     if (!cancelled) {
                         setSystemStatus({
-                            title: "All System Operational",
+                            title: "Todos los servicios funcionan",
                             status: Status.OPERATIONAL,
                             datetime: services[0].date
                         });
@@ -50,7 +50,7 @@ function useSystemStatus() {
                 } else if (services.every((item) => item.status === "failed")) {
                     if (!cancelled) {
                         setSystemStatus({
-                            title: "Outage",
+                            title: "Servicios caídos",
                             status: Status.OUTAGE,
                             datetime: services[0].date
                         });
@@ -58,7 +58,7 @@ function useSystemStatus() {
                 } else if (services.every((item) => item.status === "unknown")) {
                     if (!cancelled) {
                         setSystemStatus({
-                            title: "Unknown",
+                            title: "Estado desconocido",
                             status: Status.UNKNOWN,
                             datetime: services[0]?.date ?? ""
                         });
@@ -66,7 +66,7 @@ function useSystemStatus() {
                 } else {
                     if (!cancelled) {
                         setSystemStatus({
-                            title: "Partial Outage",
+                            title: "Falla parcial",
                             status: Status.PARTIAL_OUTAGE,
                             datetime: services[0].date
                         });

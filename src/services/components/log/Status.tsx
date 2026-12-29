@@ -13,8 +13,8 @@ const StatusView: FunctionComponent<ServiceLogProps> = ({ item, show }) => {
             {
                 show &&
                 <div className="absolute card mt-10 pl-5 pr-5">
-                    <p>Date: {item.date}</p>
-                    <p>Status: {item.status}</p>
+                    <p>Fecha: {item.date}</p>
+                    <p>Estado: {({operational:'funcionó',outage:'caído',partial_outage:'falla parcial',unknown:'sin datos'} as any)[item.status] || item.status}</p>
                 </div>
             }
         </>

@@ -53,7 +53,7 @@ const ServicesSection: NextPage = () => {
                         <p className="ml-3 text-gray-900">{systemStatus?.title}</p>                        
                     </div>
                     <div>
-                        <p className="text-xs text-gray-400">Last check / Última revisión</p>
+                        <p className="text-xs text-gray-400">Última revisión</p>
                         <p className="text-xs text-gray-400 text-end ">{displayLastUpdated} UTC</p>
                     </div>
                 </div>
@@ -68,7 +68,7 @@ const ServicesSection: NextPage = () => {
                 <div className="card-body">
                     {
                         isServicesLoading ? (
-                            <p>Loading...</p>
+                            <p>Cargando...</p>
                         ) : (
                             <ul>
                                 {
@@ -80,7 +80,7 @@ const ServicesSection: NextPage = () => {
                         )
                     }
                 </div>
-                <p className="mt-10 sm:text-lg	text-base font-semibold leading-7 text-gray-900">Recent incident</p>
+                <p className="mt-10 sm:text-lg	text-base font-semibold leading-7 text-gray-900">Incidentes recientes</p>
                 <IncidentsSection />
             </div>
         </div >

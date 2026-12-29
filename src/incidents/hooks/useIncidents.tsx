@@ -57,7 +57,7 @@ function useIncidents() {
 function devideMonthly(issues: any[]) {
 
     const incidents: MonthlyIncident[] = [];
-    var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
     Object.values(issues.reduce((r, date) => {
         const [year, month, day] = date.created_at.substr(0, 10).split('-');
         const key = `${year}_${month}`;

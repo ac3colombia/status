@@ -7,7 +7,7 @@ const IncidentsSection: NextPage = () => {
 	const [monthlyIncidents, isIncidentsLoading] = useIncidents();
 
 	const formatDate = (date: string) => {
-		return new Date(date).toLocaleString([], {
+		return new Date(date).toLocaleString("es-CO", {
 			month: "short",
 			day: "numeric",
 			hour: "numeric",
@@ -18,7 +18,7 @@ const IncidentsSection: NextPage = () => {
 	return (
 		<div className="mt-5">
 			{isIncidentsLoading ? (
-				<p>Loading...</p>
+				<p>Cargando...</p>
 			) : (
 				<div>
 					{(monthlyIncidents as MonthlyIncident[]).map((incidents) => (
@@ -47,7 +47,7 @@ const IncidentsSection: NextPage = () => {
 											{incident.status === "closed" ? (
 												<div>
 													<p className="text-sm text-gray-500">
-														This incident has been resolved.
+														Este incidente ya se resolvió.
 													</p>
 													<p className="text-sm text-gray-500">
 														{formatDate(incident.created_at)} -{" "}
@@ -57,7 +57,7 @@ const IncidentsSection: NextPage = () => {
 											) : (
 												<div>
 													<p className="text-sm text-gray-500">
-														This incident is currently being investigated.
+														Este incidente se está investigando.
 													</p>
 													<p className="text-sm text-gray-500">
 														{formatDate(incident.created_at)}
