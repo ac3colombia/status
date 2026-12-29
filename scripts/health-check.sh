@@ -76,7 +76,10 @@ do
     # Timeouts prevent long hangs from making the workflow exceed the schedule interval.
     # - connect-timeout: max seconds to establish connection
     # - max-time: max total seconds for the request
-    response=$(curl --connect-timeout 5 --max-time 15 -o /dev/null -s -w '%{http_code} %{time_total}' --silent --output /dev/null "$url")
+    # AC3: para Overpass-datos se guarda la respuesta para leer la fecha de los datos (una sola petición: Overpass limita las seguidas).
+    salida=/dev/null
+    if [ "$key" = "Overpass-datos" ]; then salida=$(mktemp); fi
+    response=$(curl --connect-timeout 5 --max-time 15 -s -w '%{http_code} %{time_total}' --output "$salida" "$url")
     http_code=$(echo "$response" | cut -d ' ' -f 1)
     time_total=$(echo "$response" | cut -d ' ' -f 2)
     echo "    $http_code $time_total"
@@ -90,7 +93,23 @@ do
     fi
     sleep 5
   done
-  
+
+  # AC3: Overpass-datos falla si los datos tienen más de 36 horas (diffs diarios de Geofabrik + 1 h de espera).
+  if [ "$key" = "Overpass-datos" ]; then
+    if [ "$result" = "success" ]; then
+      base=$(grep -o '"timestamp_osm_base": *"[^"]*"' "$salida" | cut -d '"' -f 4)
+      if [ -n "$base" ]; then
+        edad=$(( ( $(date -u +%s) - $(date -u -d "$base" +%s) ) / 3600 ))
+        echo "    datos de Overpass: $base ($edad h)"
+        if [ "$edad" -gt 36 ]; then result="failed"; fi
+      else
+        echo "    datos de Overpass: sin fecha"
+        result="failed"
+      fi
+    fi
+    rm -f "$salida"
+  fi
+
   dateTime=$(date +'%Y-%m-%d %H:%M')
   
   # Update consecutive failures counter
