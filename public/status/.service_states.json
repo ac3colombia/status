@@ -46,5 +46,41 @@
     "last_status": "success",
     "first_failure_time": "",
     "issue_number": null
+  },
+  "Overpass": {
+    "consecutive_failures": 0,
+    "last_status": "success",
+    "first_failure_time": "",
+    "issue_number": null
+  },
+  "Overpass-datos": {
+    "consecutive_failures": 1,
+    "last_status": "failed",
+    "first_failure_time": "2026-12-29 05:24:54",
+    "issue_number": null
+  },
+  "Osmose-API": {
+    "consecutive_failures": 0,
+    "last_status": "success",
+    "first_failure_time": "",
+    "issue_number": null
+  },
+  "Osmose-Web": {
+    "consecutive_failures": 0,
+    "last_status": "success",
+    "first_failure_time": "",
+    "issue_number": null
+  },
+  "Teselas": {
+    "consecutive_failures": 0,
+    "last_status": "success",
+    "first_failure_time": "",
+    "issue_number": null
+  },
+  "Ortofotos": {
+    "consecutive_failures": 0,
+    "last_status": "success",
+    "first_failure_time": "",
+    "issue_number": null
   }
 }
